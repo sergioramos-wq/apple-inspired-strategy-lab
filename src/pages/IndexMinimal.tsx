@@ -2,6 +2,7 @@ import { HeaderMinimal } from "@/components/HeaderMinimal";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { HeroMinimal } from "@/components/HeroMinimal";
 import { EditorialSection } from "@/components/EditorialSection";
+import { VideoSection } from "@/components/VideoSection";
 import { GalleryMinimal } from "@/components/GalleryMinimal";
 import { TestimonialsMinimal } from "@/components/TestimonialsMinimal";
 import { FooterMinimal } from "@/components/FooterMinimal";
@@ -15,6 +16,7 @@ const IndexMinimal = () => {
       <main id="main-content" role="main" aria-label="Contenu principal">
         <HeroMinimal />
         <EditorialSection />
+        <VideoSection />
         <GalleryMinimal />
         <TestimonialsMinimal />
       </main>
