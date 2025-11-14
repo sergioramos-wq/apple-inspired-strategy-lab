@@ -1,7 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { MagneticButton } from "./MagneticButton";
+import { useAnimatedCounter } from "@/hooks/useAnimatedCounter";
 
 export const Hero = () => {
+  const energyCounter = useAnimatedCounter({ end: 75, suffix: "%" });
+  const noiseCounter = useAnimatedCounter({ end: 22, suffix: "dB" });
+  const warrantyCounter = useAnimatedCounter({ end: 10, suffix: " ans" });
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       {/* Background Image with Overlay */}
@@ -40,43 +46,61 @@ export const Hero = () => {
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up [animation-delay:300ms]">
-          <Button
-            size="xl"
-            variant="premium"
-            className="group"
-          >
-            Découvrir Iluma™
-            <ArrowRight className="group-hover:translate-x-1 transition-transform duration-200" />
-          </Button>
-          <Button
-            size="xl"
-            variant="glass"
-          >
-            Nos Réalisations
-          </Button>
+          <MagneticButton strength={0.4}>
+            <Button
+              size="xl"
+              variant="premium"
+              className="group relative overflow-hidden"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                Découvrir Iluma™
+                <ArrowRight className="group-hover:translate-x-1 transition-transform duration-200" />
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-iluma-primary-glow/0 via-iluma-primary-glow/20 to-iluma-primary-glow/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+            </Button>
+          </MagneticButton>
+          <MagneticButton strength={0.3}>
+            <Button
+              size="xl"
+              variant="glass"
+              className="relative group"
+            >
+              <span className="relative z-10">Nos Réalisations</span>
+              <div className="absolute inset-0 bg-iluma-primary/0 group-hover:bg-iluma-primary/10 transition-colors duration-300" />
+            </Button>
+          </MagneticButton>
         </div>
 
         {/* Key Stats */}
         <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto mt-24 animate-fade-in [animation-delay:400ms]">
-          <div className="text-center">
-            <div className="iluma-headline text-3xl md:text-4xl bg-gradient-to-br from-iluma-primary to-iluma-primary-glow bg-clip-text text-transparent mb-2">
-              75%
+          <div className="text-center group">
+            <div
+              ref={energyCounter.ref}
+              className="iluma-headline text-3xl md:text-4xl bg-gradient-to-br from-iluma-primary to-iluma-primary-glow bg-clip-text text-transparent mb-2 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(124,152,255,0.5)]"
+            >
+              {energyCounter.value}
             </div>
             <div className="iluma-caption text-muted-foreground">
               Économie d'énergie
             </div>
           </div>
-          <div className="text-center">
-            <div className="iluma-headline text-3xl md:text-4xl bg-gradient-to-br from-iluma-primary to-iluma-primary-glow bg-clip-text text-transparent mb-2">
-              22dB
+          <div className="text-center group">
+            <div
+              ref={noiseCounter.ref}
+              className="iluma-headline text-3xl md:text-4xl bg-gradient-to-br from-iluma-primary to-iluma-primary-glow bg-clip-text text-transparent mb-2 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(124,152,255,0.5)]"
+            >
+              {noiseCounter.value}
             </div>
             <div className="iluma-caption text-muted-foreground">
               Niveau sonore
             </div>
           </div>
-          <div className="text-center">
-            <div className="iluma-headline text-3xl md:text-4xl bg-gradient-to-br from-iluma-primary to-iluma-primary-glow bg-clip-text text-transparent mb-2">
-              10 ans
+          <div className="text-center group">
+            <div
+              ref={warrantyCounter.ref}
+              className="iluma-headline text-3xl md:text-4xl bg-gradient-to-br from-iluma-primary to-iluma-primary-glow bg-clip-text text-transparent mb-2 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(124,152,255,0.5)]"
+            >
+              {warrantyCounter.value}
             </div>
             <div className="iluma-caption text-muted-foreground">
               Garantie Premium
