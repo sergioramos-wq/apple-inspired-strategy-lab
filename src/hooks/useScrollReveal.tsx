@@ -13,9 +13,10 @@ interface UseScrollRevealOptions {
   stagger?: number;
   scrub?: boolean;
   pin?: boolean;
+  rootMargin?: string;
 }
 
-export const useScrollReveal = (options: UseScrollRevealOptions = {}) => {
+export const useScrollReveal = <T extends HTMLElement = HTMLDivElement>(options: UseScrollRevealOptions = {}) => {
   const {
     threshold = 0.2,
     delay = 0,
@@ -27,7 +28,7 @@ export const useScrollReveal = (options: UseScrollRevealOptions = {}) => {
     pin = false,
   } = options;
 
-  const elementRef = useRef<HTMLDivElement>(null);
+  const elementRef = useRef<T>(null);
 
   useEffect(() => {
     if (!elementRef.current) return;
