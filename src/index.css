@@ -4,46 +4,47 @@
 
 /* 
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║                        ILUMA™ DESIGN SYSTEM v1.0                             ║
-║              Ultra-Premium CVC | Inspired by Tesla, Dyson, Linear            ║
+║                    ABE CLIMATISATION — ULTRA MINIMAL v2.0                    ║
+║           Inspired by Apple, Polestar, Bang & Olufsen, Scandinavian Design  ║
+║                        Silence Visuel • Élégance Absolue                     ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 */
 
 @layer base {
   :root {
     /* ═══════════════════════════════════════════════════════════════════════ */
-    /* CORE COLORS - Apple-Level Precision (All HSL)                           */
+    /* ULTRA MINIMAL PALETTE - Pureté Apple-Level                              */
     /* ═══════════════════════════════════════════════════════════════════════ */
     
-    --background: 0 0% 100%;
-    --foreground: 220 13% 9%;
+    --background: 0 0% 100%;              /* Pure White */
+    --foreground: 0 0% 8%;                /* Soft Black #151515 */
     
-    /* Iluma™ Brand Palette */
-    --iluma-primary: 210 100% 12%;        /* Deep Navy - Premium */
-    --iluma-primary-glow: 210 100% 45%;   /* Electric Blue */
-    --iluma-silver: 210 10% 88%;          /* Platinum Silver */
-    --iluma-white: 0 0% 98%;              /* Pure White */
-    --iluma-charcoal: 220 13% 18%;        /* Deep Charcoal */
+    /* ABE Brand Palette - Ultra Subtle */
+    --iluma-primary: 204 63% 27%;         /* Cold HVAC Blue #1B4F72 */
+    --iluma-primary-glow: 204 63% 35%;    /* Slightly lighter */
+    --iluma-silver: 220 9% 97%;           /* Very Pale Grey #F7F8FA */
+    --iluma-white: 0 0% 100%;             /* Pure White */
+    --iluma-charcoal: 0 0% 8%;            /* Soft Black #151515 */
     
-    /* Semantic Colors */
-    --primary: 210 100% 12%;
-    --primary-foreground: 0 0% 98%;
+    /* Semantic Colors - Minimal Touch */
+    --primary: 204 63% 27%;
+    --primary-foreground: 0 0% 100%;
     
-    --secondary: 210 10% 96%;
-    --secondary-foreground: 220 13% 9%;
+    --secondary: 220 9% 97%;
+    --secondary-foreground: 0 0% 8%;
     
-    --muted: 210 10% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 220 9% 97%;
+    --muted-foreground: 0 0% 45%;
     
-    --accent: 210 100% 45%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 204 63% 27%;
+    --accent-foreground: 0 0% 100%;
     
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 0 0% 100%;
     
-    --border: 210 10% 88%;
-    --input: 210 10% 88%;
-    --ring: 210 100% 45%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 204 63% 27%;
     
     --card: 0 0% 100%;
     --card-foreground: 220 13% 9%;
@@ -52,19 +53,19 @@
     --popover-foreground: 220 13% 9%;
     
     /* ═══════════════════════════════════════════════════════════════════════ */
-    /* SHADOWS - Ultra-Soft, Natural (Tesla/Dyson Inspired)                    */
+    /* SHADOWS - Ultra-Soft, Barely There (Scandinavian Minimalism)           */
     /* ═══════════════════════════════════════════════════════════════════════ */
     
-    --shadow-xs: 0 1px 2px 0 hsl(220 13% 9% / 0.05);
-    --shadow-sm: 0 1px 3px 0 hsl(220 13% 9% / 0.08);
-    --shadow-md: 0 4px 12px -2px hsl(220 13% 9% / 0.12);
-    --shadow-lg: 0 12px 24px -4px hsl(220 13% 9% / 0.16);
-    --shadow-xl: 0 20px 40px -8px hsl(220 13% 9% / 0.20);
-    --shadow-2xl: 0 32px 64px -12px hsl(220 13% 9% / 0.24);
+    --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.02);
+    --shadow-sm: 0 1px 3px 0 hsl(0 0% 0% / 0.04);
+    --shadow-md: 0 2px 8px -2px hsl(0 0% 0% / 0.06);
+    --shadow-lg: 0 4px 16px -4px hsl(0 0% 0% / 0.08);
+    --shadow-xl: 0 8px 24px -8px hsl(0 0% 0% / 0.10);
+    --shadow-2xl: 0 16px 48px -12px hsl(0 0% 0% / 0.12);
     
-    /* Glow Effects */
-    --glow-primary: 0 0 40px hsl(210 100% 45% / 0.3);
-    --glow-soft: 0 0 60px hsl(210 100% 45% / 0.15);
+    /* Glow Effects - Ultra Subtle */
+    --glow-primary: 0 0 60px hsl(204 63% 27% / 0.08);
+    --glow-soft: 0 0 80px hsl(204 63% 27% / 0.04);
     
     /* ═══════════════════════════════════════════════════════════════════════ */
     /* SPACING SYSTEM - Base 4px (Sacred Geometry)                             */
@@ -160,46 +161,46 @@
   }
 
   .dark {
-    --background: 220 13% 9%;
-    --foreground: 0 0% 98%;
+    --background: 0 0% 8%;
+    --foreground: 0 0% 100%;
     
-    --iluma-primary: 210 100% 45%;
-    --iluma-primary-glow: 210 100% 60%;
-    --iluma-silver: 210 10% 25%;
-    --iluma-white: 220 13% 18%;
-    --iluma-charcoal: 0 0% 98%;
+    --iluma-primary: 204 63% 40%;
+    --iluma-primary-glow: 204 63% 50%;
+    --iluma-silver: 0 0% 15%;
+    --iluma-white: 0 0% 8%;
+    --iluma-charcoal: 0 0% 100%;
     
-    --primary: 210 100% 45%;
-    --primary-foreground: 220 13% 9%;
+    --primary: 204 63% 40%;
+    --primary-foreground: 0 0% 8%;
     
-    --secondary: 220 13% 18%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
     
-    --muted: 220 13% 18%;
-    --muted-foreground: 220 9% 65%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
     
-    --accent: 210 100% 45%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 204 63% 40%;
+    --accent-foreground: 0 0% 100%;
     
-    --border: 220 13% 18%;
-    --input: 220 13% 18%;
-    --ring: 210 100% 45%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 204 63% 40%;
     
-    --card: 220 13% 12%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
     
-    --popover: 220 13% 12%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
     
-    --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.15);
-    --shadow-sm: 0 1px 3px 0 hsl(0 0% 0% / 0.2);
-    --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.3);
-    --shadow-lg: 0 12px 24px -4px hsl(0 0% 0% / 0.4);
-    --shadow-xl: 0 20px 40px -8px hsl(0 0% 0% / 0.5);
-    --shadow-2xl: 0 32px 64px -12px hsl(0 0% 0% / 0.6);
+    --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-sm: 0 1px 3px 0 hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 2px 8px -2px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 4px 16px -4px hsl(0 0% 0% / 0.6);
+    --shadow-xl: 0 8px 24px -8px hsl(0 0% 0% / 0.7);
+    --shadow-2xl: 0 16px 48px -12px hsl(0 0% 0% / 0.8);
     
-    --glow-primary: 0 0 40px hsl(210 100% 45% / 0.4);
-    --glow-soft: 0 0 60px hsl(210 100% 45% / 0.2);
+    --glow-primary: 0 0 60px hsl(204 63% 40% / 0.15);
+    --glow-soft: 0 0 80px hsl(204 63% 40% / 0.08);
     
     --sidebar-background: 220 13% 12%;
     --sidebar-foreground: 0 0% 98%;

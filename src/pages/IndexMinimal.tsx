@@ -1,0 +1,27 @@
+import { HeaderMinimal } from "@/components/HeaderMinimal";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { HeroMinimal } from "@/components/HeroMinimal";
+import { EditorialSection } from "@/components/EditorialSection";
+import { GalleryMinimal } from "@/components/GalleryMinimal";
+import { TestimonialsMinimal } from "@/components/TestimonialsMinimal";
+import { FooterMinimal } from "@/components/FooterMinimal";
+
+const IndexMinimal = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <ScrollProgress />
+      <HeaderMinimal />
+      
+      <main id="main-content" role="main" aria-label="Contenu principal">
+        <HeroMinimal />
+        <EditorialSection />
+        <GalleryMinimal />
+        <TestimonialsMinimal />
+      </main>
+      
+      <FooterMinimal />
+    </div>
+  );
+};
+
+export default IndexMinimal;
