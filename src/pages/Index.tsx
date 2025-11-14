@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Hero } from "@/components/Hero";
-import { ExpertiseSection } from "@/components/ExpertiseSection";
+import { ExpertiseSectionEnhanced } from "@/components/ExpertiseSectionEnhanced";
 import { TechnologySection } from "@/components/TechnologySection";
 import { PortfolioSection } from "@/components/PortfolioSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
@@ -13,12 +13,14 @@ const Index = () => {
     <div className="min-h-screen">
       <ScrollProgress />
       <Header />
-      <Hero />
-      <ExpertiseSection />
-      <TechnologySection />
-      <PortfolioSection />
-      <TestimonialsSection />
-      <ContactSection />
+      <main id="main-content" role="main" aria-label="Contenu principal">
+        <Hero />
+        <ExpertiseSectionEnhanced />
+        <TechnologySection />
+        <PortfolioSection />
+        <TestimonialsSection />
+        <ContactSection />
+      </main>
       <Footer />
     </div>
   );

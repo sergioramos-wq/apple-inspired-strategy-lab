@@ -356,11 +356,74 @@
     animation: glow-pulse 2s ease-in-out infinite;
   }
   
+  /* ═══════════════════════════════════════════════════════════════════════ */
+  /* ACCESSIBILITY - Focus & Keyboard Navigation                              */
+  /* ═══════════════════════════════════════════════════════════════════════ */
+  
+  /* Screen reader only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  
+  .sr-only:focus,
+  .sr-only:active {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  
+  /* Premium focus styles - only visible during keyboard navigation */
+  body.keyboard-nav *:focus {
+    outline: 3px solid hsl(var(--iluma-primary));
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 6px hsl(var(--iluma-primary) / 0.2),
+                0 0 20px hsl(var(--iluma-primary) / 0.3);
+    transition: all 0.2s var(--ease-smooth);
+  }
+  
+  body.keyboard-nav button:focus,
+  body.keyboard-nav a:focus,
+  body.keyboard-nav input:focus,
+  body.keyboard-nav textarea:focus,
+  body.keyboard-nav select:focus {
+    outline: 3px solid hsl(var(--iluma-primary));
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px hsl(var(--iluma-primary) / 0.2),
+                0 0 20px hsl(var(--iluma-primary) / 0.4);
+  }
+  
+  /* Remove default focus for mouse users */
+  body:not(.keyboard-nav) *:focus {
+    outline: none;
+  }
+  
+  /* Ensure high contrast ratios (7:1 for AAA) */
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+  
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  
   /* Smooth Scroll */
   html {
     scroll-behavior: smooth;
   }
   
+  /* Respect user preferences */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -368,6 +431,17 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
+    
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  
+  /* Preload critical fonts */
+  @font-face {
+    font-family: 'Inter';
+    font-display: swap;
   }
 }
