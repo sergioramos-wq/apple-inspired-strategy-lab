@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Zap, Shield, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MagneticButton } from "./MagneticButton";
+import { useAnimatedCounter } from "@/hooks/useAnimatedCounter";
 
 export const TechnologySection = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  const energyCounter = useAnimatedCounter({ end: 75, suffix: "%" });
+  const noiseCounter = useAnimatedCounter({ end: 22, suffix: "dB" });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -106,14 +111,16 @@ export const TechnologySection = () => {
               {features.map((feature, index) => (
                 <div
                   key={index}
-                  className="flex gap-4 animate-fade-in-up"
+                  className="flex gap-4 animate-fade-in-up group cursor-pointer p-4 rounded-xl transition-all duration-300 hover:bg-iluma-silver/5"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-iluma-silver/30 flex items-center justify-center">
-                    <feature.icon className="w-6 h-6 text-iluma-primary" />
+                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-iluma-silver/30 flex items-center justify-center group-hover:bg-iluma-primary/20 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-iluma-primary/20">
+                    <feature.icon className="w-6 h-6 text-iluma-primary group-hover:drop-shadow-[0_0_8px_rgba(124,152,255,0.6)]" />
                   </div>
                   <div>
-                    <h3 className="iluma-headline text-lg mb-1">{feature.title}</h3>
+                    <h3 className="iluma-headline text-lg mb-1 group-hover:text-iluma-primary transition-colors">
+                      {feature.title}
+                    </h3>
                     <p className="iluma-body text-sm">{feature.description}</p>
                   </div>
                 </div>
@@ -122,23 +129,42 @@ export const TechnologySection = () => {
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-border">
-              <div>
-                <div className="iluma-headline text-3xl text-iluma-primary mb-1">75%</div>
+              <div className="group">
+                <div
+                  ref={energyCounter.ref}
+                  className="iluma-headline text-3xl text-iluma-primary mb-1 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_rgba(124,152,255,0.6)]"
+                >
+                  {energyCounter.value}
+                </div>
                 <div className="iluma-caption text-muted-foreground text-xs">Économie</div>
               </div>
-              <div>
-                <div className="iluma-headline text-3xl text-iluma-primary mb-1">22dB</div>
+              <div className="group">
+                <div
+                  ref={noiseCounter.ref}
+                  className="iluma-headline text-3xl text-iluma-primary mb-1 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_rgba(124,152,255,0.6)]"
+                >
+                  {noiseCounter.value}
+                </div>
                 <div className="iluma-caption text-muted-foreground text-xs">Silence</div>
               </div>
-              <div>
-                <div className="iluma-headline text-3xl text-iluma-primary mb-1">A+++</div>
+              <div className="group">
+                <div className="iluma-headline text-3xl text-iluma-primary mb-1 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_rgba(124,152,255,0.6)]">
+                  A+++
+                </div>
                 <div className="iluma-caption text-muted-foreground text-xs">Efficacité</div>
               </div>
             </div>
 
-            <Button variant="premium" size="lg" className="mt-4">
-              Télécharger la Fiche Technique
-            </Button>
+            <MagneticButton strength={0.4} className="mt-4">
+              <Button
+                variant="premium"
+                size="lg"
+                className="relative overflow-hidden group"
+              >
+                <span className="relative z-10">Télécharger la Fiche Technique</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-iluma-primary-glow/0 via-iluma-primary-glow/20 to-iluma-primary-glow/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+              </Button>
+            </MagneticButton>
           </div>
         </div>
       </div>
