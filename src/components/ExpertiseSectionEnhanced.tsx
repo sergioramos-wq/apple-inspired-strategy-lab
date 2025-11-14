@@ -1,93 +1,99 @@
-import { motion } from "framer-motion";
-import { ExpertiseCard } from "./ExpertiseCard";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Zap, Home, Building, Factory } from "lucide-react";
+import { Wind, Snowflake, Zap, Award } from "lucide-react";
 
-const expertiseData = [
+const expertiseAreas = [
   {
-    title: "Résidentiel Premium",
-    description: "Systèmes CVC intelligents pour maisons et condos de luxe. Confort optimal et efficacité énergétique maximale.",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-    icon: Home,
-    stats: [
-      { label: "Projets", value: "250+" },
-      { label: "Satisfaction", value: "98%" },
-    ],
+    icon: Wind,
+    title: "Thermopompes murales",
+    description: "Installation et entretien de systèmes muraux haute efficacité pour un confort optimal.",
   },
   {
-    title: "Commercial Haute Performance",
-    description: "Solutions CVC pour bureaux, commerces et espaces publics. Ventilation optimale et air pur garanti.",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
-    icon: Building,
-    stats: [
-      { label: "Projets", value: "180+" },
-      { label: "Économie", value: "65%" },
-    ],
+    icon: Snowflake,
+    title: "Thermopompes centrales",
+    description: "Solutions de climatisation centrale pour toute la maison avec technologie avancée.",
   },
   {
-    title: "Industriel & Institutionnel",
-    description: "Systèmes CVC robustes pour usines, entrepôts et institutions. Fiabilité et performance continues.",
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80",
-    icon: Factory,
-    stats: [
-      { label: "Projets", value: "120+" },
-      { label: "Uptime", value: "99.8%" },
-    ],
-  },
-  {
-    title: "Installation Express",
-    description: "Service d'installation rapide et professionnel. Mise en service garantie sous 48h avec certification complète.",
-    image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=80",
     icon: Zap,
-    stats: [
-      { label: "Délai", value: "48h" },
-      { label: "Garantie", value: "10 ans" },
-    ],
+    title: "Systèmes bi-énergie",
+    description: "Combinaison intelligente électricité/gaz pour maximiser l'efficacité énergétique.",
+  },
+  {
+    icon: Award,
+    title: "Service après-vente",
+    description: "Entretien préventif, réparations et garantie pour la durabilité de vos équipements.",
   },
 ];
 
 export const ExpertiseSectionEnhanced = () => {
-  const headerRef = useScrollReveal({ threshold: 0.2, y: 30, duration: 0.8 });
-  const gridRef = useScrollReveal({ threshold: 0.1, stagger: 0.15, y: 50, duration: 1 });
+  const revealRef = useScrollReveal<HTMLElement>({
+    threshold: 0.2,
+    duration: 1,
+    y: 30,
+  });
 
   return (
     <section
-      id="expertise"
-      className="py-24 md:py-32 px-6 bg-background relative overflow-hidden"
-      aria-labelledby="expertise-heading"
+      ref={revealRef}
+      className="py-32 md:py-48 bg-iluma-silver/20"
     >
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-iluma-primary/5 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
-        <div ref={headerRef} className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase mb-4 iluma-caption bg-iluma-primary/10 text-iluma-primary border border-iluma-primary/20">
-            Notre Expertise
-          </span>
-          <h2
-            id="expertise-heading"
-            className="text-4xl md:text-5xl font-bold mb-6 iluma-headline"
-          >
-            Solutions CVC Sur Mesure
+      <div className="container mx-auto px-6 md:px-12 lg:px-24">
+        {/* Section Header */}
+        <div className="max-w-3xl mx-auto mb-20 text-center space-y-6">
+          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-foreground">
+            Notre expertise
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto iluma-body">
-            Découvrez nos services d'installation et maintenance pour tous types de projets
+          <p className="text-base md:text-lg font-light text-muted-foreground leading-relaxed">
+            Des solutions de climatisation adaptées à vos besoins spécifiques.
           </p>
         </div>
 
-        {/* Grid */}
-        <div ref={gridRef} className="grid md:grid-cols-2 gap-8">
-          {expertiseData.map((item, index) => (
-            <ExpertiseCard
-              key={index}
-              title={item.title}
-              description={item.description}
-              image={item.image}
-              icon={item.icon}
-              stats={item.stats}
-            />
-          ))}
+        {/* Expertise Grid */}
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+          {expertiseAreas.map((area, index) => {
+            const Icon = area.icon;
+            return (
+              <div
+                key={index}
+                className="group p-8 md:p-10 bg-background border border-iluma-silver/30 hover:border-iluma-primary/30 transition-all duration-500 hover:shadow-lg"
+              >
+                <div className="flex items-start gap-6">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-full bg-iluma-primary/5 flex items-center justify-center group-hover:bg-iluma-primary/10 transition-colors duration-500">
+                    <Icon className="w-7 h-7 text-iluma-primary" />
+                  </div>
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-light text-foreground">
+                      {area.title}
+                    </h3>
+                    <p className="text-sm md:text-base font-light text-muted-foreground leading-relaxed">
+                      {area.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Certifications Badge - Minimal */}
+        <div className="max-w-4xl mx-auto mt-20 flex flex-wrap justify-center gap-6 md:gap-8">
+          <div className="inline-flex items-center gap-2 px-5 py-3 border border-iluma-silver/30 bg-background/50">
+            <Award className="w-5 h-5 text-iluma-primary" />
+            <span className="text-xs font-light tracking-wide text-foreground uppercase">
+              Licence RBQ
+            </span>
+          </div>
+          <div className="inline-flex items-center gap-2 px-5 py-3 border border-iluma-silver/30 bg-background/50">
+            <Award className="w-5 h-5 text-iluma-primary" />
+            <span className="text-xs font-light tracking-wide text-foreground uppercase">
+              Partenaire CAA-Québec
+            </span>
+          </div>
+          <div className="inline-flex items-center gap-2 px-5 py-3 border border-iluma-silver/30 bg-background/50">
+            <Award className="w-5 h-5 text-iluma-primary" />
+            <span className="text-xs font-light tracking-wide text-foreground uppercase">
+              Garantie étendue
+            </span>
+          </div>
         </div>
       </div>
     </section>
