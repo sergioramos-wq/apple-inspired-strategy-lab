@@ -5,6 +5,7 @@ import { EditorialSection } from "@/components/EditorialSection";
 import { VideoSection } from "@/components/VideoSection";
 import { GalleryMinimal } from "@/components/GalleryMinimal";
 import { TestimonialsMinimal } from "@/components/TestimonialsMinimal";
+import { ContactSectionMinimal } from "@/components/ContactSectionMinimal";
 import { FooterMinimal } from "@/components/FooterMinimal";
 
 const IndexMinimal = () => {
@@ -19,6 +20,7 @@ const IndexMinimal = () => {
         <VideoSection />
         <GalleryMinimal />
         <TestimonialsMinimal />
+        <ContactSectionMinimal />
       </main>
       
       <FooterMinimal />
